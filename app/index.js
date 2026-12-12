@@ -1,4 +1,4 @@
-import express from 'express'
+const express = require('express')
 
 const app = express();
 
@@ -27,8 +27,9 @@ app.get('/', (req, res) => {
   res.send('Hola a todos, entra a: /salud/pacientes para ver los pacientes cargados')
 })
 
-app.listen(3000, () => {
-  console.log('Servidor levantado en puerto 3000')
-});
-
-
+if (require.main === module) {
+  app.listen(3000, () => {
+    console.log('Servidor levantado en puerto 3000')
+  });
+}
+module.exports = app;
