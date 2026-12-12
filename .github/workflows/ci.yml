@@ -6,7 +6,6 @@ on:
   pull_request:
 
 jobs:
-  test:
 
   verificar:
     runs-on: ubuntu-latest
