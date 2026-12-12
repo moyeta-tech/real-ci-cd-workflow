@@ -1,0 +1,20 @@
+name: CI-Pacientes
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar pacientes
+        run: test -f app/index.js
+      - name: Construir imagen
+        run: docker build -t app:ci .
+
+  
