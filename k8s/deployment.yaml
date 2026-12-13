@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: pacientes
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: pacientes
+
+  template:
+    metadata:
+      labels: 
+        app: pacientes
+    spec:
+      containers:
+        - name: pacientes-stats
+          image: ghcr.io/moyeta-tech/real-ci-cd-workflow:b45de089b2fb871501f4b1daed5923abb9e265b5
+          ports:
+            - containerPort: 3000
+
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"

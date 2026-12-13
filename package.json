@@ -5,7 +5,6 @@
   "name": "real-ci-cd-workflow",
   "version": "1.0.0",
   "description": "",
-  "type": "module",
   "main": "index.js",
   "devDependencies": {
     "jest": "^30.5.2",
