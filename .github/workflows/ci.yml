@@ -43,9 +43,9 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Construir imagen
-        run: docker build -t ghcr.io/moyeta-tech/pacientes:${{ github.sha }} .
+        run: docker build -t ghcr.io/moyeta-tech/real-ci-cd-workflow:${{ github.sha }} .
       - name: Subir imagen registry
-        run: docker push ghcr.io/moyeta-tech/pacientes:${{ github.sha }}
+        run: docker push ghcr.io/moyeta-tech/real-ci-cd-workflow:${{ github.sha }}
     
 
 
