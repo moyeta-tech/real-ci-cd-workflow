@@ -24,15 +24,29 @@ jobs:
         run: npm test
   verificar:
     runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      packages: write
+      contents: read
+
     steps:
       - uses: actions/checkout@v4
       
       - name: Validar pacientes
         run: test -f app/index.js
 
+      - name: Login registry
+        uses: docker/login-action@v3
+        with:
+          registry:   ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Construir imagen
-        run: docker build -t app:ci .
-    needs: test
+        run: docker build -t ghcr.io/moyeta-tech/pacientes:${{ github.sha }} .
+      - name: Subir imagen registry
+        run: docker push ghcr.io/moyeta-tech/pacientes:${{ github.sha }}
+    
 
 
   
