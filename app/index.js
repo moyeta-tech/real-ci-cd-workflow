@@ -1,4 +1,7 @@
-const express = require('express')
+const express = require('express');
+const { collectDefaultMetrics, register } = require('prom-client');
+
+collectDefaultMetrics();
 
 const app = express();
 
@@ -21,6 +24,11 @@ const PACIENTES = [
 
 app.get('/salud/pacientes', (req, res) => {
   res.json(PACIENTES)
+})
+
+app.get('/metrics', async (req, res) => {
+  res.header(register.contentType)
+  res.send(await register.metrics())
 })
 
 app.get('/', (req, res) => {
