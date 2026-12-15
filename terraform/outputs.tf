@@ -3,3 +3,8 @@ output "cluster_endpoint" {
   value       = module.cluster.cluster_endpoint
   sensitive   = true
 }
+
+output "network_name" {
+  description = "Nombre de la red"
+  value = module.network.network_name
+}

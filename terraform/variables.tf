@@ -4,9 +4,10 @@ variable "cluster_name" {
   default     = "pacientes-cluster"
 }
 
-variable "endpoint_cluster_port" {
-  description = "Puerto a usar para el endpoint del cluster"
-  type        = number
-  default     = 63162
+
+variable "network_name" {
+  description = "Nombre de la red"
+  type        = string
+  default     = "pacientes-network"
 }
 
