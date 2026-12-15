@@ -27,7 +27,7 @@ app.get('/salud/pacientes', (req, res) => {
 })
 
 app.get('/metrics', async (req, res) => {
-  res.header(register.contentType)
+  res.set('Content-Type', register.contentType)
   res.send(await register.metrics())
 })
 
