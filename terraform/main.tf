@@ -9,5 +9,9 @@ terraform {
 module "cluster" {
   source                = "./modules/cluster/"
   cluster_name          = var.cluster_name
-  endpoint_cluster_port = var.endpoint_cluster_port
+}
+
+module "network" {
+  source       = "./modules/network/"
+  network_name = var.network_name
 }
