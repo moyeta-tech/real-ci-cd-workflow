@@ -7,6 +7,17 @@ on:
 
 jobs:
 
+  sast:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: 'javascript'
+      - uses: github/codeql-action/analyze@v3
   test:
     runs-on: ubuntu-latest
     steps:
@@ -46,7 +57,7 @@ jobs:
         run: docker build -t ghcr.io/moyeta-tech/real-ci-cd-workflow:${{ github.sha }} .
       - name: Subir imagen registry
         run: docker push ghcr.io/moyeta-tech/real-ci-cd-workflow:${{ github.sha }}
-    
+
 
 
   
