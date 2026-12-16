@@ -2,10 +2,13 @@ apiVersion: v1
 kind: Service
 metadata: 
   name: pacientes-servicios
+  labels:
+    app: pacientes
 
 spec:
   selector:
     app: pacientes
   ports:
-    - port: 80
+    - name: http
+      port: 80
       targetPort: 3000

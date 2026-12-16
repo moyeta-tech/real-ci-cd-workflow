@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: pacientes-stats
-          image: ghcr.io/moyeta-tech/real-ci-cd-workflow:2c8e2be8e3ed4ec03c8ab5fa97c479ad3a48e217
+          image: ghcr.io/moyeta-tech/real-ci-cd-workflow:39a1c65c37d147ff9385f29942b495920325a668
           ports:
             - containerPort: 3000
 

@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: monitoreo-pacientes
+  labels:
+    release: monitoreo
+
+spec:
+  selector:
+    matchLabels:
+      app: pacientes
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
