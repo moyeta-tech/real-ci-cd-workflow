@@ -46,6 +46,9 @@ app.get('/metrics', async (req, res) => {
   res.send(await register.metrics())
 })
 
+app.get('/error', async (req, res) => {
+  res.status(500).send('Error del servidor')
+})
 
 app.get('/', (req, res) => {
   res.send('Hola a todos, entra a: /salud/pacientes para ver los pacientes cargados')
