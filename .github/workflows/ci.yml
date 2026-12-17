@@ -78,6 +78,28 @@ jobs:
         run: docker build -t ghcr.io/moyeta-tech/real-ci-cd-workflow:${{ github.sha }} .
       - name: Subir imagen registry
         run: docker push ghcr.io/moyeta-tech/real-ci-cd-workflow:${{ github.sha }}
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [verificar, dast]
+    
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: terraform-run
+        run: |
+          terraform init
+          terraform fmt -check -recursive
+          terraform validate
+          terraform apply -auto-approve
+        working-directory: terraform
+      - name: kubernetes-cluster-run
+        run: |
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/hpa.yaml
+          kubectl apply -f k8s/ingress.yaml
+          kubectl apply -f k8s/service.yaml
+          kubectl set image deployment/pacientes pacientes-stats=ghcr.io/moyeta-tech/real-ci-cd-workflow:${{ github.sha }}
+          kubectl rollout status deployment/pacientes --timeout=120s
 
 
 
