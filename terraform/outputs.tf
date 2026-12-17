@@ -6,5 +6,5 @@ output "cluster_endpoint" {
 
 output "network_name" {
   description = "Nombre de la red"
-  value = module.network.network_name
+  value       = module.network.network_name
 }
